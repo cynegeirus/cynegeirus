@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="83" height="52" viewBox="0 0 83 52" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="60" viewBox="0 0 72 60" role="img" aria-labelledby="t">
   <title id="t">X</title>
-  <rect x="1" y="1" width="81" height="50" rx="12" fill="#FFFFFF" stroke="#C7D6E2" stroke-width="1.5"/>
-  <g transform="translate(18 14)" fill="#0A7C91"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></g>
-  <text x="54" y="32.5" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0A1424">X</text>
+  <rect x="-16" y="0.75" width="104" height="58.5" rx="16" fill="#FFFFFF" stroke="#C7D6E2" stroke-width="1.5"/>
+  <path d="M71.5 0V60" stroke="#C7D6E2" stroke-width="1"/>
+  <g transform="translate(24 18)" fill="#0A7C91"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></g>
 </svg>

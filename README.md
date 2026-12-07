@@ -20,19 +20,11 @@ My day-to-day spans directory services, PKI and network security, containerized 
 
 ## Tech stack
 
-| Area | Technologies |
-| :--- | :--- |
-| **Languages** | C#, Java, Python, TypeScript, JavaScript, Bash, PowerShell, SQL (PL/pgSQL), VBScript |
-| **Frontend** | React, Next.js, HTML, CSS, Razor |
-| **Backend** | ASP.NET Core Web API, Spring Boot, Entity Framework Core, FastAPI, SQLAlchemy, Payload CMS, GraphQL |
-| **Desktop & devices** | .NET console and desktop apps, serial GPS (u-blox), Android (adb) |
-| **Databases** | PostgreSQL, Redis, MariaDB, Oracle XE, Cassandra |
-| **Cybersecurity** | FreeIPA, Active Directory, PKI and internal SSL, code signing, firewalld, gitleaks |
-| **Networking** | NGINX, Squid proxy, VPN, domain and DNS services |
-| **DevOps & cloud** | Docker, Docker Compose, Kubernetes, GitHub Actions, Dependabot, Kafka, SeaweedFS, OpenTelemetry, Zabbix, Glowroot |
-| **Systems** | Ubuntu, Debian, Rocky Linux, Windows Server, GCPW |
-| **AI & vision** | OpenCV, Ultralytics YOLO, Transformers, NumPy, SciPy |
-| **Dev tools** | Git, Visual Studio, Playwright, Selenium, Swagger, Prettier |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg">
+  <img alt="Tech stack. Languages: C#, Java, Python, TypeScript, JavaScript, Bash, PowerShell, SQL. Backend: .NET, Spring Boot, FastAPI, SQLAlchemy, GraphQL, Payload CMS, EF Core, Swagger. Data: PostgreSQL, Redis, MariaDB, Oracle, Cassandra, Kafka, SeaweedFS, SciPy. Infrastructure: Ubuntu, Debian, Rocky Linux, Linux, Windows, NGINX, Zabbix, OpenTelemetry. Frontend: React, Next.js, HTML, CSS. DevOps: Docker, Kubernetes, GitHub Actions, Dependabot. AI and vision: OpenCV, YOLO, Hugging Face, NumPy. Tooling: Git, Playwright, Selenium, Prettier. Security and network: FreeIPA, Active Directory, PKI and internal SSL, code signing, firewalld, gitleaks, Squid proxy, VPN." src="./assets/stack-dark.svg" width="100%">
+</picture>
 
 ## Philosophy
 
@@ -50,38 +42,7 @@ My day-to-day spans directory services, PKI and network security, containerized 
 
 ## Connect
 
-<p>
-  <a href="https://github.com/cynegeirus"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/connect/github-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/connect/github-light.svg">
-    <img alt="GitHub" src="./assets/connect/github-dark.svg" height="44">
-  </picture></a>
-  <a href="https://www.linkedin.com/in/akinbicer"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/connect/linkedin-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/connect/linkedin-light.svg">
-    <img alt="LinkedIn" src="./assets/connect/linkedin-dark.svg" height="44">
-  </picture></a>
-  <a href="https://stackoverflow.com/users/20197414"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/connect/stackoverflow-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/connect/stackoverflow-light.svg">
-    <img alt="Stack Overflow" src="./assets/connect/stackoverflow-dark.svg" height="44">
-  </picture></a>
-  <a href="https://x.com/akinbicer__"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/connect/x-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/connect/x-light.svg">
-    <img alt="X" src="./assets/connect/x-dark.svg" height="44">
-  </picture></a>
-  <a href="https://www.instagram.com/akinbicer__"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/connect/instagram-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/connect/instagram-light.svg">
-    <img alt="Instagram" src="./assets/connect/instagram-dark.svg" height="44">
-  </picture></a>
-  <a href="mailto:akin.bicer@outlook.com.tr"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/connect/email-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/connect/email-light.svg">
-    <img alt="Email" src="./assets/connect/email-dark.svg" height="44">
-  </picture></a>
-</p>
+<p><a href="https://github.com/cynegeirus" title="GitHub"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/github-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/connect/github-light.svg"><img alt="GitHub" src="./assets/connect/github-dark.svg" height="60"></picture></a><a href="https://www.linkedin.com/in/akinbicer" title="LinkedIn"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/connect/linkedin-light.svg"><img alt="LinkedIn" src="./assets/connect/linkedin-dark.svg" height="60"></picture></a><a href="https://stackoverflow.com/users/20197414" title="Stack Overflow"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/stackoverflow-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/connect/stackoverflow-light.svg"><img alt="Stack Overflow" src="./assets/connect/stackoverflow-dark.svg" height="60"></picture></a><a href="https://x.com/akinbicer__" title="X"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/x-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/connect/x-light.svg"><img alt="X" src="./assets/connect/x-dark.svg" height="60"></picture></a><a href="https://www.instagram.com/akinbicer__" title="Instagram"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/instagram-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/connect/instagram-light.svg"><img alt="Instagram" src="./assets/connect/instagram-dark.svg" height="60"></picture></a><a href="mailto:akin.bicer@outlook.com.tr" title="Email"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/connect/email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/connect/email-light.svg"><img alt="Email" src="./assets/connect/email-dark.svg" height="60"></picture></a></p>
 
 <br>
 

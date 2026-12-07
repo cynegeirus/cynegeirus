@@ -24,11 +24,13 @@ The assets need no JavaScript, no external fonts and no third-party services. An
 ├── assets/                    # generated, do not edit by hand
 │   ├── hero-dark.svg / hero-light.svg
 │   ├── focus-dark.svg / focus-light.svg
+│   ├── stack-dark.svg / stack-light.svg
 │   ├── philosophy-dark.svg / philosophy-light.svg
 │   ├── footer.svg
-│   └── connect/               # contact buttons, <channel>-dark|light.svg
+│   └── connect/               # contact dock segments, <channel>-dark|light.svg
 ├── scripts/
-│   └── build_assets.py        # single source for every asset and both themes
+│   ├── build_assets.py        # single source for every asset and both themes
+│   └── simple_icons.py        # brand glyphs (Simple Icons, CC0)
 ├── docs/
 │   └── GUIDE.md
 └── .github/workflows/ci.yml   # secret scan, link check, commit lint
@@ -47,3 +49,7 @@ The assets need no JavaScript, no external fonts and no third-party services. An
 | Border | `#253E53` | `#C7D6E2` |
 
 Dark or light variants are chosen with `<picture>` and `prefers-color-scheme`.
+
+## Credits
+
+Brand icons in `scripts/simple_icons.py` come from [Simple Icons](https://simpleicons.org) v16.40.0 (CC0-1.0). Brands without an icon there use a monogram tile. Brand colors that fall below 3:1 contrast on the theme background are drawn in the theme text color.
