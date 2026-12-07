@@ -316,7 +316,7 @@ CONNECT = {
 
 def connect(t, label, kind, glyph, pos):
     """One dock segment; pos is "first", "mid" or "last" so neighbours share a single border."""
-    w, h, r = 72, 60, 16
+    w, h, r = 60, 60, 16
     x0, x1 = (0.75 if pos == "first" else -r), (w - 0.75 if pos == "last" else w + r)
     sep = "" if pos == "last" else f'\n  <path d="M{w - 0.5} 0V{h}" stroke="{t["border"]}" stroke-width="1"/>'
     paint = (f'fill="{t["cyan"]}"' if kind == "fill" else
