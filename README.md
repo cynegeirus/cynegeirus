@@ -22,28 +22,17 @@ My day-to-day spans directory services, PKI and network security, containerized 
 
 | Area | Technologies |
 | :--- | :--- |
-| **Languages** | C#, Python, TypeScript, JavaScript, Bash, PowerShell, SQL (PL/pgSQL), VBScript |
+| **Languages** | C#, Java, Python, TypeScript, JavaScript, Bash, PowerShell, SQL (PL/pgSQL), VBScript |
 | **Frontend** | React, Next.js, HTML, CSS, Razor |
-| **Backend** | ASP.NET Core Web API, Entity Framework Core, FastAPI, SQLAlchemy, Payload CMS, GraphQL |
+| **Backend** | ASP.NET Core Web API, Spring Boot, Entity Framework Core, FastAPI, SQLAlchemy, Payload CMS, GraphQL |
 | **Desktop & devices** | .NET console and desktop apps, serial GPS (u-blox), Android (adb) |
 | **Databases** | PostgreSQL, Redis, MariaDB, Oracle XE, Cassandra |
 | **Cybersecurity** | FreeIPA, Active Directory, PKI and internal SSL, code signing, firewalld, gitleaks |
 | **Networking** | NGINX, Squid proxy, VPN, domain and DNS services |
-| **DevOps & cloud** | Docker, Docker Compose, GitHub Actions, Dependabot, Kafka, SeaweedFS, OpenTelemetry, Zabbix, Glowroot |
+| **DevOps & cloud** | Docker, Docker Compose, Kubernetes, GitHub Actions, Dependabot, Kafka, SeaweedFS, OpenTelemetry, Zabbix, Glowroot |
 | **Systems** | Ubuntu, Debian, Rocky Linux, Windows Server, GCPW |
 | **AI & vision** | OpenCV, Ultralytics YOLO, Transformers, NumPy, SciPy |
 | **Dev tools** | Git, Visual Studio, Playwright, Selenium, Swagger, Prettier |
-
-## Featured projects
-
-Repositories are being rebuilt to a single engineering standard and will return here as they are published.
-
-| Project | Description | Stack | Status |
-| :--- | :--- | :--- | :--- |
-| **GCPW Silent Installer** | Unattended Google Credential Provider for Windows deployment | PowerShell | Rebuilding |
-| **FreeIPA .NET SDK** | Client library for the FreeIPA identity management API | C#, .NET | Rebuilding |
-| **Ubuntu Server Setup** | Repeatable initialization and hardening for Ubuntu servers | Bash | Rebuilding |
-| **PostgreSQL Stack** | Containerized PostgreSQL with tooling and backups | Docker Compose | Rebuilding |
 
 ## Philosophy
 
