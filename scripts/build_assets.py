@@ -3,6 +3,8 @@
 
 from pathlib import Path
 
+from simple_icons import SIMPLE_ICONS
+
 OUT = Path(__file__).resolve().parent.parent / "assets"
 
 THEMES = {
@@ -197,42 +199,132 @@ def footer(t):
 """
 
 
-# 24x24 glyphs; "fill" glyphs are solid, "stroke" glyphs are outlined.
+def contrast(a, b):
+    """WCAG contrast ratio between two #RRGGBB colors."""
+    def lum(c):
+        ch = [int(c.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+        r, g, b = (x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in ch)
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    hi, lo = sorted((lum(a), lum(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+# (label, Simple Icons slug or monogram when the brand has no icon there)
+STACK = [
+    ("LANGUAGES", [("C#", "C#"), ("Java", "openjdk"), ("Python", "python"), ("TypeScript", "typescript"),
+                   ("JavaScript", "javascript"), ("Bash", "gnubash"), ("PowerShell", "PS"), ("SQL", "SQL")]),
+    ("BACKEND", [(".NET", "dotnet"), ("Spring Boot", "springboot"), ("FastAPI", "fastapi"),
+                 ("SQLAlchemy", "sqlalchemy"), ("GraphQL", "graphql"), ("Payload CMS", "payloadcms"),
+                 ("EF Core", "EF"), ("Swagger", "swagger")]),
+    ("DATA", [("PostgreSQL", "postgresql"), ("Redis", "redis"), ("MariaDB", "mariadb"), ("Oracle", "ORA"),
+              ("Cassandra", "apachecassandra"), ("Kafka", "apachekafka"), ("SeaweedFS", "SW"), ("SciPy", "scipy")]),
+    ("INFRASTRUCTURE", [("Ubuntu", "ubuntu"), ("Debian", "debian"), ("Rocky Linux", "rockylinux"),
+                        ("Linux", "linux"), ("Windows", "WIN"), ("NGINX", "nginx"), ("Zabbix", "Z"),
+                        ("OpenTelemetry", "opentelemetry")]),
+    ("FRONTEND", [("React", "react"), ("Next.js", "nextdotjs"), ("HTML", "html5"), ("CSS", "css")]),
+    ("DEVOPS", [("Docker", "docker"), ("Kubernetes", "kubernetes"), ("GitHub Actions", "githubactions"),
+                ("Dependabot", "dependabot")]),
+    ("AI & VISION", [("OpenCV", "opencv"), ("YOLO", "YOLO"), ("Hugging Face", "huggingface"), ("NumPy", "numpy")]),
+    ("TOOLING", [("Git", "git"), ("Playwright", "PW"), ("Selenium", "selenium"), ("Prettier", "prettier")]),
+]
+SECURITY = ["FreeIPA", "Active Directory", "PKI & internal SSL", "Code signing", "firewalld", "gitleaks",
+            "Squid proxy", "VPN"]
+
+
+def glyph(t, slug, x, y, size):
+    """Brand icon (or monogram) of the given size with its top-left corner at (x, y)."""
+    if slug in SIMPLE_ICONS:
+        color, d = SIMPLE_ICONS[slug]
+        fill = f"#{color}" if contrast(f"#{color}", t["bg"]) >= 3 else t["text"]
+        return f'<path transform="translate({x:g} {y:g}) scale({size / 24:g})" fill="{fill}" d="{d}"/>'
+    fs = {1: 15, 2: 13, 3: 10.5}.get(len(slug), 9)
+    return (f'<rect x="{x + 1:g}" y="{y + 1:g}" width="{size - 2:g}" height="{size - 2:g}" rx="7" fill="none" '
+            f'stroke="{t["cyan"]}" stroke-width="1.8"/><text x="{x + size / 2:g}" y="{y + size / 2 + fs * 0.36:g}" '
+            f'font-family="{MONO}" font-size="{fs}" font-weight="700" fill="{t["cyan"]}" text-anchor="middle">{slug}</text>')
+
+
+def stack(t):
+    w, pad, gap, cols = 1200, 20, 20, 4
+    card_w = (w - 2 * pad - gap) // 2
+    tile_w, tile_h, tile_gap, inset, head = (card_w - 32 - 3 * 10) // cols, 88, 10, 16, 54
+    body, y, n = [], pad, 0
+    for i in range(0, len(STACK), 2):
+        pair = STACK[i:i + 2]
+        rows = max(-(-len(items) // cols) for _, items in pair)
+        card_h = head + rows * tile_h + (rows - 1) * tile_gap + inset
+        for j, (name, items) in enumerate(pair):
+            n += 1
+            x = pad + j * (card_w + gap)
+            body.append(f'    <rect x="{x}" y="{y}" width="{card_w}" height="{card_h}" rx="16" fill="{t["panel"]}" stroke="{t["border"]}"/>')
+            body.append(f'    <circle cx="{x + 24}" cy="{y + 27}" r="4" fill="none" stroke="{t["emerald"]}" stroke-width="2"/>'
+                        f'<path d="M{x + 28} {y + 27}h14" stroke="{t["emerald"]}" stroke-width="2"/>')
+            body.append(f'    <text x="{x + 50}" y="{y + 32.5}" font-family="{MONO}" font-size="16" font-weight="700" '
+                        f'fill="{t["cyan"]}" letter-spacing="1.5">{n:02d}<tspan fill="{t["text"]}" dx="10">{name.replace("&", "&amp;")}</tspan></text>')
+            for k, (label, slug) in enumerate(items):
+                tx = x + inset + (k % cols) * (tile_w + tile_gap)
+                ty = y + head + (k // cols) * (tile_h + tile_gap)
+                body.append(f'    <rect x="{tx}" y="{ty}" width="{tile_w}" height="{tile_h}" rx="12" fill="{t["bg"]}" stroke="{t["border"]}"/>')
+                body.append(f'    {glyph(t, slug, tx + tile_w / 2 - 15, ty + 14, 30)}')
+                body.append(f'    <text x="{tx + tile_w / 2:g}" y="{ty + 70}" font-family="{SANS}" font-size="15" '
+                            f'font-weight="600" fill="{t["text"]}" text-anchor="middle">{label}</text>')
+        y += card_h + gap
+    # Security card: text chips, wrapped to the card width.
+    n += 1
+    cw = w - 2 * pad
+    chips, cx, cy = [], pad + inset, 0
+    for label in SECURITY:
+        chip_w = 28 + round(len(label) * 8.6)
+        if cx + chip_w > pad + cw - inset:
+            cx, cy = pad + inset, cy + 46
+        chips.append((cx, cy, chip_w, label))
+        cx += chip_w + 10
+    card_h = head + cy + 36 + inset
+    body.append(f'    <rect x="{pad}" y="{y}" width="{cw}" height="{card_h}" rx="16" fill="{t["panel"]}" stroke="{t["border"]}"/>')
+    body.append(f'    <circle cx="{pad + 24}" cy="{y + 27}" r="4" fill="none" stroke="{t["emerald"]}" stroke-width="2"/>'
+                f'<path d="M{pad + 28} {y + 27}h14" stroke="{t["emerald"]}" stroke-width="2"/>')
+    body.append(f'    <text x="{pad + 50}" y="{y + 32.5}" font-family="{MONO}" font-size="16" font-weight="700" '
+                f'fill="{t["cyan"]}" letter-spacing="1.5">{n:02d}<tspan fill="{t["text"]}" dx="10">SECURITY &amp; NETWORK</tspan></text>')
+    for cx, cy, chip_w, label in chips:
+        body.append(f'    <rect x="{cx}" y="{y + head + cy}" width="{chip_w}" height="36" rx="18" fill="{t["bg"]}" stroke="{t["border"]}"/>'
+                    f'<text x="{cx + chip_w / 2:g}" y="{y + head + cy + 23.5}" font-family="{MONO}" font-size="14" '
+                    f'fill="{t["emerald"]}" text-anchor="middle">{label.replace("&", "&amp;")}</text>')
+    h = y + card_h + pad
+    names = "; ".join(f"{g.title()}: " + ", ".join(lbl for lbl, _ in items) for g, items in STACK)
+    title = f"Tech stack. {names}; Security and network: {', '.join(SECURITY)}.".replace("&", "and")
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t">
+  <title id="t">{title}</title>
+{frame(t, w, h)}
+{chr(10).join(body)}
+{frame_end(t, w, h)}
+</svg>
+"""
+
+
+# Contact dock: icon-only segments that join into one bar. Glyphs are 24x24.
 CONNECT = {
-    "github": ("GitHub", "fill",
-               '<path transform="scale(1.5)" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59'
-               '.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15'
-               '-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89'
-               '-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0'
-               ' 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75'
-               '-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42'
-               '-3.58-8-8-8z"/>'),
+    "github": ("GitHub", "fill", f'<path d="{SIMPLE_ICONS["github"][1]}"/>'),
     "linkedin": ("LinkedIn", "fill",
                  '<path fill-rule="evenodd" d="M4 1h16a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3z'
                  'M5.5 9.5v9h3v-9zM7 4.6a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM10.5 9.5v9h3v-4.6c0-1.2.5-2 1.5-2'
                  's1.4.8 1.4 2v4.6h3v-5.2c0-2.7-1.3-4-3.3-4-1.3 0-2.1.6-2.6 1.3V9.5z"/>'),
-    "stackoverflow": ("Stack Overflow", "stroke",
-                      '<path d="M4 14v7h15v-7"/><path d="M7.5 17.5h8M8 13.5l8 1.6M9.2 9.3l7.4 3.6M11.6 5.2l6.2 5.3'
-                      'M15.4 1.8l4.6 6.6"/>'),
-    "x": ("X", "fill",
-          '<path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83'
-          'l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/>'),
-    "instagram": ("Instagram", "stroke",
-                  '<rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/>'
-                  '<path d="M17.4 6.6h.01" stroke-width="2.6"/>'),
+    "stackoverflow": ("Stack Overflow", "fill", f'<path d="{SIMPLE_ICONS["stackoverflow"][1]}"/>'),
+    "x": ("X", "fill", f'<path d="{SIMPLE_ICONS["x"][1]}"/>'),
+    "instagram": ("Instagram", "fill", f'<path d="{SIMPLE_ICONS["instagram"][1]}"/>'),
     "email": ("Email", "stroke", '<rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>'),
 }
 
 
-def connect(t, label, kind, glyph):
-    h, w = 52, 74 + round(len(label) * 9.4)
+def connect(t, label, kind, glyph, pos):
+    """One dock segment; pos is "first", "mid" or "last" so neighbours share a single border."""
+    w, h, r = 72, 60, 16
+    x0, x1 = (0.75 if pos == "first" else -r), (w - 0.75 if pos == "last" else w + r)
+    sep = "" if pos == "last" else f'\n  <path d="M{w - 0.5} 0V{h}" stroke="{t["border"]}" stroke-width="1"/>'
     paint = (f'fill="{t["cyan"]}"' if kind == "fill" else
              f'fill="none" stroke="{t["cyan"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"')
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t">
   <title id="t">{label}</title>
-  <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="12" fill="{t['panel']}" stroke="{t['border']}" stroke-width="1.5"/>
-  <g transform="translate(18 14)" {paint}>{glyph}</g>
-  <text x="54" y="32.5" font-family="{SANS}" font-size="18" font-weight="600" fill="{t['text']}">{label}</text>
+  <rect x="{x0:g}" y="0.75" width="{x1 - x0:g}" height="{h - 1.5:g}" rx="{r}" fill="{t['panel']}" stroke="{t['border']}" stroke-width="1.5"/>{sep}
+  <g transform="translate({(w - 24) / 2:g} {(h - 24) / 2:g})" {paint}>{glyph}</g>
 </svg>
 """
 
@@ -241,10 +333,12 @@ def main():
     OUT.mkdir(exist_ok=True)
     (OUT / "connect").mkdir(exist_ok=True)
     for name, theme in THEMES.items():
-        for part, build in (("hero", hero), ("focus", focus), ("philosophy", philosophy)):
+        for part, build in (("hero", hero), ("focus", focus), ("stack", stack), ("philosophy", philosophy)):
             (OUT / f"{part}-{name}.svg").write_text(build(theme), encoding="utf-8")
-        for key, (label, kind, glyph) in CONNECT.items():
-            (OUT / "connect" / f"{key}-{name}.svg").write_text(connect(theme, label, kind, glyph), encoding="utf-8")
+        keys = list(CONNECT)
+        for i, (key, (label, kind, glyph)) in enumerate(CONNECT.items()):
+            pos = "first" if i == 0 else "last" if i == len(keys) - 1 else "mid"
+            (OUT / "connect" / f"{key}-{name}.svg").write_text(connect(theme, label, kind, glyph, pos), encoding="utf-8")
     (OUT / "footer.svg").write_text(footer(THEMES["dark"]), encoding="utf-8")
 
 
