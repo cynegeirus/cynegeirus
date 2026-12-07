@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="t d">
+  <title id="t">Akın BİÇER, IT Coordinator and Software Developer</title>
+  <desc id="d">Building software. Securing systems. Engineering better solutions.</desc>
+  <defs>
+    <style>
+    .pulse { animation: pulse 2.4s ease-in-out infinite; }
+    .spin { animation: spin 48s linear infinite; }
+    .spin-rev { animation: spin 72s linear infinite reverse; }
+    .flow { stroke-dasharray: 6 10; animation: flow 1.6s linear infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes flow { to { stroke-dashoffset: -32; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .spin, .spin-rev, .flow { animation: none; } }
+</style>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0A7C91"/>
+      <stop offset="1" stop-color="#08805A"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#D5E1EA" stroke-width="1"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1200" height="420" rx="20"/></clipPath>
+  </defs>
+  <defs>
+    <radialGradient id="glow" cx="0.812" cy="0.488" r="0.42">
+      <stop offset="0" stop-color="#0A7C91" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#0A7C91" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="420" rx="20" fill="#F4F8FB"/>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="420" fill="url(#grid)" opacity="0.7"/>
+    <rect width="1200" height="420" fill="url(#glow)"/>
+    <g fill="none" stroke="#C7D6E2" stroke-width="1.5">
+      <path d="M760 40 H820 L850 70 V120"/>
+      <path d="M1170 120 H1120 L1090 150"/>
+      <path d="M760 300 H800 L830 270"/>
+      <path d="M1170 290 H1140 L1115 315"/>
+    </g>
+    <g fill="#0A7C91">
+      <circle cx="850" cy="120" r="3"/><circle cx="1090" cy="150" r="3"/>
+      <circle cx="830" cy="270" r="3"/><circle cx="1115" cy="315" r="3"/>
+    </g>
+    <g font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" letter-spacing="2.5">
+      <circle class="pulse" cx="70" cy="62" r="5" fill="#08805A"/>
+      <text x="86" y="67" fill="#08805A">CYNEGEIRUS // ENGINEERING COMMAND CENTER</text>
+      <text x="1136" y="67" fill="#475A70" text-anchor="end">TR · ONLINE</text>
+    </g>
+    <text x="64" y="168" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="1" fill="#0A1424">AKIN BİÇER</text>
+    <text x="66" y="214" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="27" font-weight="600" fill="url(#accent)">IT Coordinator &amp; Software Developer</text>
+    <g font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="23" fill="#475A70">
+      <text x="66" y="266">Building software. Securing systems.</text>
+      <text x="66" y="298">Engineering better solutions.</text>
+    </g>
+    <line x1="64" y1="338" x2="1136" y2="338" stroke="#C7D6E2"/>
+    <rect x="64" y="337" width="160" height="3" fill="url(#accent)"/>
+    <g font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="15" letter-spacing="2">
+      <text x="64" y="378" fill="#475A70">SOFTWARE / SECURITY / INFRASTRUCTURE / DEVOPS</text>
+      <text x="1136" y="378" fill="#08805A" text-anchor="end">BUILD · SECURE · IMPROVE</text>
+    </g>
+    <g style="transform-origin: 975px 205px" class="spin">
+      <circle cx="975" cy="205" r="138" fill="none" stroke="#0A7C91" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="2 9"/>
+      <circle cx="975" cy="67" r="6" fill="#08805A"/>
+    </g>
+    <g style="transform-origin: 975px 205px" class="spin-rev">
+      <circle cx="975" cy="205" r="108" fill="none" stroke="#0A7C91" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="26 14"/>
+    </g>
+    <circle cx="975" cy="205" r="122" fill="none" stroke="#C7D6E2" stroke-width="1.5"/>
+    <g stroke="#0A7C91" stroke-opacity="0.6" stroke-width="1.5">
+      <line x1="815" y1="205" x2="847" y2="205"/>
+      <line x1="1103" y1="205" x2="1135" y2="205"/>
+      <line x1="975" y1="333" x2="975" y2="365"/>
+    </g>
+    <circle cx="853" cy="205" r="4.5" fill="#0A7C91"/>
+    <circle cx="1097" cy="205" r="4.5" fill="#0A7C91"/>
+    <polygon points="975.0,127.0 1042.5,166.0 1042.5,244.0 975.0,283.0 907.5,244.0 907.5,166.0" fill="#FFFFFF" stroke="url(#accent)" stroke-width="3"/>
+    <polygon points="975.0,141.0 1030.4,173.0 1030.4,237.0 975.0,269.0 919.6,237.0 919.6,173.0" fill="none" stroke="#C7D6E2" stroke-width="1.5"/>
+    <text x="975" y="225" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="56" font-weight="700" fill="url(#accent)" text-anchor="middle">AB</text>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="419" rx="19.5" fill="none" stroke="#C7D6E2"/>
+</svg>

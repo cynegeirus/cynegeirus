@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="170" viewBox="0 0 1200 170" role="img" aria-labelledby="t">
+  <title id="t">Build with purpose. Secure by design. Improve continuously.</title>
+  <defs>
+    <style>
+    .pulse { animation: pulse 2.4s ease-in-out infinite; }
+    .spin { animation: spin 48s linear infinite; }
+    .spin-rev { animation: spin 72s linear infinite reverse; }
+    .flow { stroke-dasharray: 6 10; animation: flow 1.6s linear infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes flow { to { stroke-dashoffset: -32; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .spin, .spin-rev, .flow { animation: none; } }
+</style>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#59D8ED"/>
+      <stop offset="1" stop-color="#36E4AD"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#253E53" stroke-width="1"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1200" height="170" rx="20"/></clipPath>
+  </defs>
+  <rect width="1200" height="170" rx="20" fill="#080E19"/>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="170" fill="url(#grid)" opacity="0.35"/>
+    <polygon points="600.0,28.0 615.6,37.0 615.6,55.0 600.0,64.0 584.4,55.0 584.4,37.0" fill="#0E1928" stroke="url(#accent)" stroke-width="2"/>
+    <text x="600" y="52" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="700" fill="url(#accent)" text-anchor="middle">AB</text>
+    <text x="600" y="108" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#EDF6FF" text-anchor="middle">Build with purpose. Secure by design. Improve continuously.</text>
+    <rect x="540" y="124" width="120" height="3" rx="1.5" fill="url(#accent)"/>
+    <text x="600" y="152" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" letter-spacing="3" fill="#A4B5C9" text-anchor="middle">AKIN BİÇER · ENGINEERED IN TÜRKİYE</text>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="169" rx="19.5" fill="none" stroke="#253E53"/>
+</svg>

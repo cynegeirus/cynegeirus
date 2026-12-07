@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="t">
+  <title id="t">Engineering focus: Software Engineering, Cybersecurity, IT Infrastructure, DevOps and Automation</title>
+  <defs>
+    <style>
+    .pulse { animation: pulse 2.4s ease-in-out infinite; }
+    .spin { animation: spin 48s linear infinite; }
+    .spin-rev { animation: spin 72s linear infinite reverse; }
+    .flow { stroke-dasharray: 6 10; animation: flow 1.6s linear infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes flow { to { stroke-dashoffset: -32; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .spin, .spin-rev, .flow { animation: none; } }
+</style>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#59D8ED"/>
+      <stop offset="1" stop-color="#36E4AD"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#253E53" stroke-width="1"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1200" height="600" rx="20"/></clipPath>
+  </defs>
+  <rect width="1200" height="600" rx="20" fill="#080E19"/>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="600" fill="url(#grid)" opacity="0.35"/>
+    <g transform="translate(32 32)">
+      <rect width="556" height="256" rx="16" fill="#0E1928" stroke="#253E53"/>
+      <rect x="0" y="40" width="3" height="56" fill="url(#accent)"/>
+      <text x="36" y="58" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" letter-spacing="3" fill="#59D8ED">01 //</text>
+      <g transform="translate(464 28)">
+        <rect width="64" height="64" rx="14" fill="#080E19" stroke="#253E53"/>
+        <g transform="translate(8 8)" fill="none" stroke="url(#accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 14 6 24l10 10M32 14l10 10-10 10M27 9l-6 30"/></g>
+      </g>
+      <text x="36" y="124" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#EDF6FF">Software Engineering</text>
+      <g font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" fill="#A4B5C9">
+        <text x="36" y="172">Web, desktop and API development</text>
+        <text x="36" y="204">with .NET, Python and TypeScript.</text>
+      </g>
+    </g>
+    <g transform="translate(612 32)">
+      <rect width="556" height="256" rx="16" fill="#0E1928" stroke="#253E53"/>
+      <rect x="0" y="40" width="3" height="56" fill="url(#accent)"/>
+      <text x="36" y="58" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" letter-spacing="3" fill="#59D8ED">02 //</text>
+      <g transform="translate(464 28)">
+        <rect width="64" height="64" rx="14" fill="#080E19" stroke="#253E53"/>
+        <g transform="translate(8 8)" fill="none" stroke="url(#accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 40 11v12c0 10-7 17-16 20C15 40 8 33 8 23V11z"/><path d="m17 24 5 5 9-10"/></g>
+      </g>
+      <text x="36" y="124" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#EDF6FF">Cybersecurity</text>
+      <g font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" fill="#A4B5C9">
+        <text x="36" y="172">Hardened systems, identity, PKI</text>
+        <text x="36" y="204">and secure-by-default delivery.</text>
+      </g>
+    </g>
+    <g transform="translate(32 312)">
+      <rect width="556" height="256" rx="16" fill="#0E1928" stroke="#253E53"/>
+      <rect x="0" y="40" width="3" height="56" fill="url(#accent)"/>
+      <text x="36" y="58" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" letter-spacing="3" fill="#59D8ED">03 //</text>
+      <g transform="translate(464 28)">
+        <rect width="64" height="64" rx="14" fill="#080E19" stroke="#253E53"/>
+        <g transform="translate(8 8)" fill="none" stroke="url(#accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="34" height="14" rx="3"/><rect x="7" y="27" width="34" height="14" rx="3"/><path d="M14 14h.01M14 34h.01M22 14h12M22 34h12"/></g>
+      </g>
+      <text x="36" y="124" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#EDF6FF">IT Infrastructure</text>
+      <g font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" fill="#A4B5C9">
+        <text x="36" y="172">Linux and Windows servers,</text>
+        <text x="36" y="204">networks and directory services.</text>
+      </g>
+    </g>
+    <g transform="translate(612 312)">
+      <rect width="556" height="256" rx="16" fill="#0E1928" stroke="#253E53"/>
+      <rect x="0" y="40" width="3" height="56" fill="url(#accent)"/>
+      <text x="36" y="58" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" letter-spacing="3" fill="#59D8ED">04 //</text>
+      <g transform="translate(464 28)">
+        <rect width="64" height="64" rx="14" fill="#080E19" stroke="#253E53"/>
+        <g transform="translate(8 8)" fill="none" stroke="url(#accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 17c-9 0-9 14 0 14 7 0 13-14 20-14 9 0 9 14 0 14-7 0-13-14-20-14z"/></g>
+      </g>
+      <text x="36" y="124" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#EDF6FF">DevOps &amp; Automation</text>
+      <g font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" fill="#A4B5C9">
+        <text x="36" y="172">Containerized stacks, CI/CD</text>
+        <text x="36" y="204">and reproducible server setup.</text>
+      </g>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="599" rx="19.5" fill="none" stroke="#253E53"/>
+</svg>
