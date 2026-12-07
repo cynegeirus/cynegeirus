@@ -226,7 +226,7 @@ CURSOR = """
 # (highlighted part, rest of the line)
 NOW = [
     ("IT Coordinator at SESASIS", ": team, infrastructure, servers, firewalls"),
-    ("Senior Software Developer at Ajans graphia", ": web and desktop apps"),
+    ("Senior Software Developer at Ajans Graphia", ": web and desktop apps"),
     ("Vice President at Genç İş Adamları Platformu", ""),
     ("Bringing DevOps to in-house software", ": CI/CD, containers, monitoring"),
     ("Exploring", ": Kubernetes and computer vision with YOLO"),
@@ -265,7 +265,7 @@ JOURNEY = [
     ("2018", ["Student Intern"], ["MİA Teknoloji"], False),
     ("2019", ["Technical Support", "Specialist"], ["MAPEG"], False),
     ("2020", ["Informatics", "Personnel"], ["TURKSTAT"], False),
-    ("2022", ["Senior Software", "Developer"], ["Ajans graphia"], True),
+    ("2022", ["Senior Software", "Developer"], ["Ajans Graphia"], True),
     ("2023", ["Vice President"], ["Genç İş Adamları", "Platformu"], True),
     ("2024", ["IT Coordinator"], ["SESASIS"], True),
 ]

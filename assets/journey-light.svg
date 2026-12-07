@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="t">
-  <title id="t">Career journey: 2018 Student Intern at MİA Teknoloji; 2019 Technical Support Specialist at MAPEG; 2020 Informatics Personnel at TURKSTAT; 2022 Senior Software Developer at Ajans graphia (ongoing); 2023 Vice President at Genç İş Adamları Platformu (ongoing); 2024 IT Coordinator at SESASIS (ongoing).</title>
+  <title id="t">Career journey: 2018 Student Intern at MİA Teknoloji; 2019 Technical Support Specialist at MAPEG; 2020 Informatics Personnel at TURKSTAT; 2022 Senior Software Developer at Ajans Graphia (ongoing); 2023 Vice President at Genç İş Adamları Platformu (ongoing); 2024 IT Coordinator at SESASIS (ongoing).</title>
   <style>
     .trace { stroke-dasharray: 1000; animation: draw 1.6s cubic-bezier(.2, .7, .2, 1) both; }
     .late { animation-delay: .35s; }
@@ -36,7 +36,7 @@
     <circle cx="694" cy="150" r="9" fill="#08805A" stroke="#08805A" stroke-width="2.5"/>
     <text x="694" y="196" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0A1424" text-anchor="middle">Senior Software</text>
     <text x="694" y="218" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0A1424" text-anchor="middle">Developer</text>
-    <text x="694" y="246" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#475A70" text-anchor="middle">Ajans graphia</text>
+    <text x="694" y="246" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#475A70" text-anchor="middle">Ajans Graphia</text>
     <text x="882" y="124" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="19" font-weight="700" fill="#0A7C91" text-anchor="middle">2023</text>
     <circle cx="882" cy="150" r="9" fill="#08805A" stroke="#08805A" stroke-width="2.5"/>
     <text x="882" y="196" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0A1424" text-anchor="middle">Vice President</text>
