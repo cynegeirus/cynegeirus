@@ -197,11 +197,54 @@ def footer(t):
 """
 
 
+# 24x24 glyphs; "fill" glyphs are solid, "stroke" glyphs are outlined.
+CONNECT = {
+    "github": ("GitHub", "fill",
+               '<path transform="scale(1.5)" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59'
+               '.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15'
+               '-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89'
+               '-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0'
+               ' 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75'
+               '-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42'
+               '-3.58-8-8-8z"/>'),
+    "linkedin": ("LinkedIn", "fill",
+                 '<path fill-rule="evenodd" d="M4 1h16a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3z'
+                 'M5.5 9.5v9h3v-9zM7 4.6a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM10.5 9.5v9h3v-4.6c0-1.2.5-2 1.5-2'
+                 's1.4.8 1.4 2v4.6h3v-5.2c0-2.7-1.3-4-3.3-4-1.3 0-2.1.6-2.6 1.3V9.5z"/>'),
+    "stackoverflow": ("Stack Overflow", "stroke",
+                      '<path d="M4 14v7h15v-7"/><path d="M7.5 17.5h8M8 13.5l8 1.6M9.2 9.3l7.4 3.6M11.6 5.2l6.2 5.3'
+                      'M15.4 1.8l4.6 6.6"/>'),
+    "x": ("X", "fill",
+          '<path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83'
+          'l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/>'),
+    "instagram": ("Instagram", "stroke",
+                  '<rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/>'
+                  '<path d="M17.4 6.6h.01" stroke-width="2.6"/>'),
+    "email": ("Email", "stroke", '<rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>'),
+}
+
+
+def connect(t, label, kind, glyph):
+    h, w = 52, 74 + round(len(label) * 9.4)
+    paint = (f'fill="{t["cyan"]}"' if kind == "fill" else
+             f'fill="none" stroke="{t["cyan"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"')
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t">
+  <title id="t">{label}</title>
+  <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="12" fill="{t['panel']}" stroke="{t['border']}" stroke-width="1.5"/>
+  <g transform="translate(18 14)" {paint}>{glyph}</g>
+  <text x="54" y="32.5" font-family="{SANS}" font-size="18" font-weight="600" fill="{t['text']}">{label}</text>
+</svg>
+"""
+
+
 def main():
     OUT.mkdir(exist_ok=True)
+    (OUT / "connect").mkdir(exist_ok=True)
     for name, theme in THEMES.items():
         for part, build in (("hero", hero), ("focus", focus), ("philosophy", philosophy)):
             (OUT / f"{part}-{name}.svg").write_text(build(theme), encoding="utf-8")
+        for key, (label, kind, glyph) in CONNECT.items():
+            (OUT / "connect" / f"{key}-{name}.svg").write_text(connect(theme, label, kind, glyph), encoding="utf-8")
     (OUT / "footer.svg").write_text(footer(THEMES["dark"]), encoding="utf-8")
 
 
