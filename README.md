@@ -50,13 +50,38 @@ My day-to-day spans directory services, PKI and network security, containerized 
 
 ## Connect
 
-| Channel | Address |
-| :--- | :--- |
-| GitHub | [cynegeirus](https://github.com/cynegeirus) |
-| LinkedIn | [akinbicer](https://www.linkedin.com/in/akinbicer) |
-| Stack Overflow | [Akın BİÇER](https://stackoverflow.com/users/20197414) |
-| X | [@akinbicer__](https://x.com/akinbicer__) |
-| Email | [akin.bicer@outlook.com.tr](mailto:akin.bicer@outlook.com.tr) |
+<p>
+  <a href="https://github.com/cynegeirus"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/connect/github-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/connect/github-light.svg">
+    <img alt="GitHub" src="./assets/connect/github-dark.svg" height="44">
+  </picture></a>
+  <a href="https://www.linkedin.com/in/akinbicer"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/connect/linkedin-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/connect/linkedin-light.svg">
+    <img alt="LinkedIn" src="./assets/connect/linkedin-dark.svg" height="44">
+  </picture></a>
+  <a href="https://stackoverflow.com/users/20197414"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/connect/stackoverflow-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/connect/stackoverflow-light.svg">
+    <img alt="Stack Overflow" src="./assets/connect/stackoverflow-dark.svg" height="44">
+  </picture></a>
+  <a href="https://x.com/akinbicer__"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/connect/x-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/connect/x-light.svg">
+    <img alt="X" src="./assets/connect/x-dark.svg" height="44">
+  </picture></a>
+  <a href="https://www.instagram.com/akinbicer__"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/connect/instagram-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/connect/instagram-light.svg">
+    <img alt="Instagram" src="./assets/connect/instagram-dark.svg" height="44">
+  </picture></a>
+  <a href="mailto:akin.bicer@outlook.com.tr"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/connect/email-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/connect/email-light.svg">
+    <img alt="Email" src="./assets/connect/email-dark.svg" height="44">
+  </picture></a>
+</p>
 
 <br>
 

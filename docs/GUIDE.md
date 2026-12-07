@@ -25,7 +25,8 @@ The assets need no JavaScript, no external fonts and no third-party services. An
 │   ├── hero-dark.svg / hero-light.svg
 │   ├── focus-dark.svg / focus-light.svg
 │   ├── philosophy-dark.svg / philosophy-light.svg
-│   └── footer.svg
+│   ├── footer.svg
+│   └── connect/               # contact buttons, <channel>-dark|light.svg
 ├── scripts/
 │   └── build_assets.py        # single source for every asset and both themes
 ├── docs/
