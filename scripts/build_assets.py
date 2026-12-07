@@ -67,6 +67,18 @@ def chip(t, cx, cy, half, pins, pin_len, pin_w, rx):
     <rect x="{cx - half}" y="{cy - half}" width="{2 * half}" height="{2 * half}" rx="{rx}" fill="{t['panel']}" stroke="{t['cyan']}" stroke-width="2"/>"""
 
 
+def pills(t, x, y, labels, color="emerald", fs=15, h=34, gap=10):
+    """Row of rounded mono labels starting at (x, y)."""
+    out = []
+    for label in labels:
+        w = 30 + round(len(label) * fs * 0.6)
+        out.append(f'    <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{h / 2:g}" fill="{t["bg"]}" stroke="{t["border"]}"/>'
+                   f'<text x="{x + w / 2:g}" y="{y + h / 2 + fs * 0.35:g}" font-family="{MONO}" font-size="{fs}" '
+                   f'fill="{t[color]}" text-anchor="middle">{label.replace("&", "&amp;")}</text>')
+        x += w + gap
+    return "\n".join(out)
+
+
 def hero(t):
     w, h, cx, cy, half = 1200, 400, 970, 200, 84
     traces = [
@@ -79,7 +91,7 @@ def hero(t):
     trace_svg = "\n".join(f'      <path class="trace {c}" d="{d}"/>' for d, c in traces)
     pad_svg = "".join(f'<circle cx="{x}" cy="{y}" r="4.5"/>' for x, y in pads)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t d">
-  <title id="t">Akın BİÇER, IT Coordinator and Software Developer</title>
+  <title id="t">Akın BİÇER, IT Coordinator, DevOps and Software Developer. Ankara, Türkiye. In IT since 2018.</title>
   <desc id="d">Building software. Securing systems. Engineering better solutions.</desc>
   <style>{MOTION}</style>
   <defs>
@@ -98,13 +110,14 @@ def hero(t):
     <rect x="{cx - half + 22}" y="{cy - half + 22}" width="{2 * half - 44}" height="{2 * half - 44}" rx="6" fill="none" stroke="{t['border']}" stroke-width="1.5"/>
     <circle cx="{cx - half + 13}" cy="{cy - half + 13}" r="3.5" fill="{t['emerald']}"/>
     <text x="{cx}" y="{cy + 22}" font-family="{MONO}" font-size="62" font-weight="700" fill="{t['cyan']}" text-anchor="middle">AB</text>
-    <text x="64" y="96" font-family="{MONO}" font-size="18"><tspan fill="{t['emerald']}">~/cynegeirus</tspan><tspan fill="{t['muted']}"> $ whoami</tspan></text>
-    <text x="60" y="180" font-family="{SANS}" font-size="74" font-weight="800" fill="{t['text']}">Akın BİÇER</text>
-    <text x="64" y="230" font-family="{SANS}" font-size="29" font-weight="600" fill="{t['cyan']}">IT Coordinator &amp; Software Developer</text>
-    <g font-family="{SANS}" font-size="24" fill="{t['muted']}">
-      <text x="64" y="292">Building software. Securing systems.</text>
-      <text x="64" y="326">Engineering better solutions.</text>
+    <text x="64" y="76" font-family="{MONO}" font-size="18"><tspan fill="{t['emerald']}">~/cynegeirus</tspan><tspan fill="{t['muted']}"> $ whoami</tspan></text>
+    <text x="60" y="152" font-family="{SANS}" font-size="74" font-weight="800" fill="{t['text']}">Akın BİÇER</text>
+    <text x="64" y="200" font-family="{SANS}" font-size="28" font-weight="600" fill="{t['cyan']}">IT Coordinator · DevOps · Software Developer</text>
+    <g font-family="{SANS}" font-size="23" fill="{t['muted']}">
+      <text x="64" y="252">Building software. Securing systems.</text>
+      <text x="64" y="284">Engineering better solutions.</text>
     </g>
+{pills(t, 64, 318, ["Ankara, Türkiye", "In IT since 2018", "Infra + Code + Security"])}
 {frame_end(t, w, h)}
 </svg>
 """
@@ -120,21 +133,25 @@ ICONS = {
 
 FOCUS = [
     ("01", "Software Engineering", "code",
-     ("Web, desktop and API development", "with .NET, Python and TypeScript.")),
+     ("Web, desktop and API software for", "Windows and Linux, built to last."),
+     [".NET", "Python", "TypeScript", "React"]),
     ("02", "Cybersecurity", "shield",
-     ("Hardened systems, identity, PKI", "and secure-by-default delivery.")),
+     ("Firewalls, identity and PKI, with", "security designed in from day one."),
+     ["FreeIPA", "PKI", "Firewalls", "Pentesting"]),
     ("03", "IT Infrastructure", "server",
-     ("Linux and Windows servers,", "networks and directory services.")),
+     ("Servers, networks, databases and", "the company-wide IT backbone."),
+     ["Linux", "Windows", "PostgreSQL", "VoIP"]),
     ("04", "DevOps & Automation", "loop",
-     ("Containerized stacks, CI/CD", "and reproducible server setup.")),
+     ("Containerized stacks, CI/CD and", "repeatable, monitored delivery."),
+     ["Docker", "Kubernetes", "Actions", "Zabbix"]),
 ]
 
 
 def focus(t):
-    w, h, pad, gap = 1200, 600, 32, 24
+    w, h, pad, gap = 1200, 680, 32, 24
     cw, ch = (w - 2 * pad - gap) // 2, (h - 2 * pad - gap) // 2
     cards = []
-    for i, (num, title, icon, desc) in enumerate(FOCUS):
+    for i, (num, title, icon, desc, tags) in enumerate(FOCUS):
         x, y = pad + (i % 2) * (cw + gap), pad + (i // 2) * (ch + gap)
         cards.append(f"""    <g transform="translate({x} {y})">
       <rect width="{cw}" height="{ch}" rx="16" fill="{t['panel']}" stroke="{t['border']}"/>
@@ -148,8 +165,9 @@ def focus(t):
         <text x="36" y="178">{desc[0]}</text>
         <text x="36" y="212">{desc[1]}</text>
       </g>
+{pills(t, 36, 244, tags, color="cyan", fs=14, h=32)}
     </g>""")
-    names = ", ".join(f[1] for f in FOCUS).replace("&", "and")
+    names = "; ".join(f"{f[1]}: {' '.join(f[3])} ({', '.join(f[4])})" for f in FOCUS).replace("&", "and")
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t">
   <title id="t">Engineering focus: {names}</title>
 {frame(t, w, h)}
@@ -194,6 +212,92 @@ def footer(t):
 {chip(t, 600, 50, 20, 3, 6, 3, 4)}
     <text x="600" y="55" font-family="{MONO}" font-size="14" font-weight="700" fill="{t['cyan']}" text-anchor="middle">AB</text>
     <text x="600" y="114" font-family="{SANS}" font-size="27" font-weight="600" fill="{t['text']}" text-anchor="middle">Build with purpose. Secure by design. Improve continuously.</text>
+{frame_end(t, w, h)}
+</svg>
+"""
+
+
+CURSOR = """
+    .cursor { animation: blink 1.1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+"""
+
+# (highlighted part, rest of the line)
+NOW = [
+    ("IT Coordinator at SESASIS", ": team, infrastructure, servers, firewalls"),
+    ("Senior Software Developer at Ajans graphia", ": web and desktop apps"),
+    ("Vice President at Genç İş Adamları Platformu", ""),
+    ("Bringing DevOps to in-house software", ": CI/CD, containers, monitoring"),
+    ("Exploring", ": Kubernetes and computer vision with YOLO"),
+]
+
+
+def now(t):
+    w, top, step = 1200, 150, 40
+    last = top + (len(NOW) - 1) * step
+    h = last + 92
+    rows = "\n".join(
+        f'    <text x="64" y="{top + i * step}" font-family="{MONO}" font-size="18"><tspan fill="{t["emerald"]}">→</tspan>'
+        f'<tspan x="94" fill="{t["text"]}" font-weight="700">{a}</tspan><tspan fill="{t["muted"]}">{b}</tspan></text>'
+        for i, (a, b) in enumerate(NOW))
+    dots = "".join(f'<circle cx="{36 + i * 20}" cy="30" r="6" fill="{c}"/>'
+                   for i, c in enumerate((t["border"], t["border"], t["emerald"])))
+    title = "Now: " + "; ".join(a + b for a, b in NOW) + "."
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t">
+  <title id="t">{title}</title>
+  <style>{CURSOR}</style>
+{frame(t, w, h)}
+    <rect width="{w}" height="60" fill="{t['panel']}"/><path d="M0 60.5H{w}" stroke="{t['border']}"/>
+    {dots}
+    <text x="{w / 2:g}" y="36" font-family="{MONO}" font-size="15" fill="{t['muted']}" text-anchor="middle">now.md, updated 2026-12</text>
+    <text x="40" y="108" font-family="{MONO}" font-size="18"><tspan fill="{t['emerald']}">~/cynegeirus</tspan><tspan fill="{t['muted']}"> $ cat now.md</tspan></text>
+{rows}
+    <text x="40" y="{last + 52}" font-family="{MONO}" font-size="18"><tspan fill="{t['emerald']}">~/cynegeirus</tspan><tspan fill="{t['muted']}"> $ </tspan></text>
+    <rect class="cursor" x="202" y="{last + 37}" width="10" height="20" fill="{t['cyan']}"/>
+{frame_end(t, w, h)}
+</svg>
+"""
+
+
+# (year, role lines, organization lines, ongoing)
+JOURNEY = [
+    ("2018", ["Student Intern"], ["MİA Teknoloji"], False),
+    ("2019", ["Technical Support", "Specialist"], ["MAPEG"], False),
+    ("2020", ["Informatics", "Personnel"], ["TURKSTAT"], False),
+    ("2022", ["Senior Software", "Developer"], ["Ajans graphia"], True),
+    ("2023", ["Vice President"], ["Genç İş Adamları", "Platformu"], True),
+    ("2024", ["IT Coordinator"], ["SESASIS"], True),
+]
+
+
+def journey(t):
+    w, h, ly, x0, dx = 1200, 330, 150, 130, 188
+    xs = [x0 + i * dx for i in range(len(JOURNEY))]
+    nodes = []
+    for x, (year, role, org, live) in zip(xs, JOURNEY):
+        fill = t["emerald"] if live else t["bg"]
+        stroke = t["emerald"] if live else t["cyan"]
+        nodes.append(f'    <text x="{x}" y="{ly - 26}" font-family="{MONO}" font-size="19" font-weight="700" fill="{t["cyan"]}" text-anchor="middle">{year}</text>')
+        nodes.append(f'    <circle cx="{x}" cy="{ly}" r="9" fill="{fill}" stroke="{stroke}" stroke-width="2.5"/>')
+        y = ly + 46
+        for line in role:
+            nodes.append(f'    <text x="{x}" y="{y}" font-family="{SANS}" font-size="17" font-weight="700" fill="{t["text"]}" text-anchor="middle">{line}</text>')
+            y += 22
+        y += 6
+        for line in org:
+            nodes.append(f'    <text x="{x}" y="{y}" font-family="{SANS}" font-size="15" fill="{t["muted"]}" text-anchor="middle">{line}</text>')
+            y += 20
+    title = "Career journey: " + "; ".join(
+        f"{y} {' '.join(r)} at {' '.join(o)}{' (ongoing)' if live else ''}" for y, r, o, live in JOURNEY) + "."
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t">
+  <title id="t">{title}</title>
+  <style>{MOTION}</style>
+{frame(t, w, h, grid=True)}
+    <text x="40" y="52" font-family="{MONO}" font-size="18"><tspan fill="{t['emerald']}">~/cynegeirus</tspan><tspan fill="{t['muted']}"> $ git log --career</tspan></text>
+    <circle cx="{w - 150}" cy="46" r="6" fill="{t['emerald']}"/><text x="{w - 136}" y="51.5" font-family="{MONO}" font-size="15" fill="{t['muted']}">ongoing</text>
+    <path class="trace" d="M40 {ly}H{w - 40}" fill="none" stroke="{t['cyan']}" stroke-opacity="{t['trace_opacity']}" stroke-width="2"/>
+{chr(10).join(nodes)}
 {frame_end(t, w, h)}
 </svg>
 """
@@ -333,7 +437,8 @@ def main():
     OUT.mkdir(exist_ok=True)
     (OUT / "connect").mkdir(exist_ok=True)
     for name, theme in THEMES.items():
-        for part, build in (("hero", hero), ("focus", focus), ("stack", stack), ("philosophy", philosophy)):
+        for part, build in (("hero", hero), ("now", now), ("focus", focus), ("journey", journey),
+                            ("stack", stack), ("philosophy", philosophy)):
             (OUT / f"{part}-{name}.svg").write_text(build(theme), encoding="utf-8")
         keys = list(CONNECT)
         for i, (key, (label, kind, glyph)) in enumerate(CONNECT.items()):

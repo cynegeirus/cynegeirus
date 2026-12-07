@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="402" viewBox="0 0 1200 402" role="img" aria-labelledby="t">
+  <title id="t">Now: IT Coordinator at SESASIS: team, infrastructure, servers, firewalls; Senior Software Developer at Ajans graphia: web and desktop apps; Vice President at Genç İş Adamları Platformu; Bringing DevOps to in-house software: CI/CD, containers, monitoring; Exploring: Kubernetes and computer vision with YOLO.</title>
+  <style>
+    .cursor { animation: blink 1.1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+</style>
+  <defs>
+    <clipPath id="frame"><rect width="1200" height="402" rx="20"/></clipPath>
+  </defs>
+  <rect width="1200" height="402" rx="20" fill="#F4F8FB"/>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="60" fill="#FFFFFF"/><path d="M0 60.5H1200" stroke="#C7D6E2"/>
+    <circle cx="36" cy="30" r="6" fill="#C7D6E2"/><circle cx="56" cy="30" r="6" fill="#C7D6E2"/><circle cx="76" cy="30" r="6" fill="#08805A"/>
+    <text x="600" y="36" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="15" fill="#475A70" text-anchor="middle">now.md, updated 2026-12</text>
+    <text x="40" y="108" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="18"><tspan fill="#08805A">~/cynegeirus</tspan><tspan fill="#475A70"> $ cat now.md</tspan></text>
+    <text x="64" y="150" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="18"><tspan fill="#08805A">→</tspan><tspan x="94" fill="#0A1424" font-weight="700">IT Coordinator at SESASIS</tspan><tspan fill="#475A70">: team, infrastructure, servers, firewalls</tspan></text>
+    <text x="64" y="190" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="18"><tspan fill="#08805A">→</tspan><tspan x="94" fill="#0A1424" font-weight="700">Senior Software Developer at Ajans graphia</tspan><tspan fill="#475A70">: web and desktop apps</tspan></text>
+    <text x="64" y="230" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="18"><tspan fill="#08805A">→</tspan><tspan x="94" fill="#0A1424" font-weight="700">Vice President at Genç İş Adamları Platformu</tspan><tspan fill="#475A70"></tspan></text>
+    <text x="64" y="270" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="18"><tspan fill="#08805A">→</tspan><tspan x="94" fill="#0A1424" font-weight="700">Bringing DevOps to in-house software</tspan><tspan fill="#475A70">: CI/CD, containers, monitoring</tspan></text>
+    <text x="64" y="310" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="18"><tspan fill="#08805A">→</tspan><tspan x="94" fill="#0A1424" font-weight="700">Exploring</tspan><tspan fill="#475A70">: Kubernetes and computer vision with YOLO</tspan></text>
+    <text x="40" y="362" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="18"><tspan fill="#08805A">~/cynegeirus</tspan><tspan fill="#475A70"> $ </tspan></text>
+    <rect class="cursor" x="202" y="347" width="10" height="20" fill="#0A7C91"/>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="401" rx="19.5" fill="none" stroke="#C7D6E2"/>
+</svg>
