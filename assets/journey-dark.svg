@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="t">
+  <title id="t">Career journey: 2018 Student Intern at MİA Teknoloji; 2019 Technical Support Specialist at MAPEG; 2020 Informatics Personnel at TURKSTAT; 2022 Senior Software Developer at Ajans graphia (ongoing); 2023 Vice President at Genç İş Adamları Platformu (ongoing); 2024 IT Coordinator at SESASIS (ongoing).</title>
+  <style>
+    .trace { stroke-dasharray: 1000; animation: draw 1.6s cubic-bezier(.2, .7, .2, 1) both; }
+    .late { animation-delay: .35s; }
+    @keyframes draw { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .trace { animation: none; } }
+</style>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#253E53" stroke-width="1"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1200" height="330" rx="20"/></clipPath>
+  </defs>
+  <rect width="1200" height="330" rx="20" fill="#080E19"/>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="330" fill="url(#grid)" opacity="0.35"/>
+    <text x="40" y="52" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="18"><tspan fill="#36E4AD">~/cynegeirus</tspan><tspan fill="#A4B5C9"> $ git log --career</tspan></text>
+    <circle cx="1050" cy="46" r="6" fill="#36E4AD"/><text x="1064" y="51.5" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="15" fill="#A4B5C9">ongoing</text>
+    <path class="trace" d="M40 150H1160" fill="none" stroke="#59D8ED" stroke-opacity="0.6" stroke-width="2"/>
+    <text x="130" y="124" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="19" font-weight="700" fill="#59D8ED" text-anchor="middle">2018</text>
+    <circle cx="130" cy="150" r="9" fill="#080E19" stroke="#59D8ED" stroke-width="2.5"/>
+    <text x="130" y="196" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#EDF6FF" text-anchor="middle">Student Intern</text>
+    <text x="130" y="224" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#A4B5C9" text-anchor="middle">MİA Teknoloji</text>
+    <text x="318" y="124" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="19" font-weight="700" fill="#59D8ED" text-anchor="middle">2019</text>
+    <circle cx="318" cy="150" r="9" fill="#080E19" stroke="#59D8ED" stroke-width="2.5"/>
+    <text x="318" y="196" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#EDF6FF" text-anchor="middle">Technical Support</text>
+    <text x="318" y="218" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#EDF6FF" text-anchor="middle">Specialist</text>
+    <text x="318" y="246" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#A4B5C9" text-anchor="middle">MAPEG</text>
+    <text x="506" y="124" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="19" font-weight="700" fill="#59D8ED" text-anchor="middle">2020</text>
+    <circle cx="506" cy="150" r="9" fill="#080E19" stroke="#59D8ED" stroke-width="2.5"/>
+    <text x="506" y="196" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#EDF6FF" text-anchor="middle">Informatics</text>
+    <text x="506" y="218" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#EDF6FF" text-anchor="middle">Personnel</text>
+    <text x="506" y="246" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#A4B5C9" text-anchor="middle">TURKSTAT</text>
+    <text x="694" y="124" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="19" font-weight="700" fill="#59D8ED" text-anchor="middle">2022</text>
+    <circle cx="694" cy="150" r="9" fill="#36E4AD" stroke="#36E4AD" stroke-width="2.5"/>
+    <text x="694" y="196" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#EDF6FF" text-anchor="middle">Senior Software</text>
+    <text x="694" y="218" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#EDF6FF" text-anchor="middle">Developer</text>
+    <text x="694" y="246" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#A4B5C9" text-anchor="middle">Ajans graphia</text>
+    <text x="882" y="124" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="19" font-weight="700" fill="#59D8ED" text-anchor="middle">2023</text>
+    <circle cx="882" cy="150" r="9" fill="#36E4AD" stroke="#36E4AD" stroke-width="2.5"/>
+    <text x="882" y="196" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#EDF6FF" text-anchor="middle">Vice President</text>
+    <text x="882" y="224" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#A4B5C9" text-anchor="middle">Genç İş Adamları</text>
+    <text x="882" y="244" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#A4B5C9" text-anchor="middle">Platformu</text>
+    <text x="1070" y="124" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="19" font-weight="700" fill="#59D8ED" text-anchor="middle">2024</text>
+    <circle cx="1070" cy="150" r="9" fill="#36E4AD" stroke="#36E4AD" stroke-width="2.5"/>
+    <text x="1070" y="196" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#EDF6FF" text-anchor="middle">IT Coordinator</text>
+    <text x="1070" y="224" font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#A4B5C9" text-anchor="middle">SESASIS</text>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="329" rx="19.5" fill="none" stroke="#253E53"/>
+</svg>

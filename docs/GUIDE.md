@@ -23,7 +23,9 @@ The assets need no JavaScript, no external fonts and no third-party services. An
 ├── LICENSE
 ├── assets/                    # generated, do not edit by hand
 │   ├── hero-dark.svg / hero-light.svg
+│   ├── now-dark.svg / now-light.svg
 │   ├── focus-dark.svg / focus-light.svg
+│   ├── journey-dark.svg / journey-light.svg
 │   ├── stack-dark.svg / stack-light.svg
 │   ├── philosophy-dark.svg / philosophy-light.svg
 │   ├── footer.svg

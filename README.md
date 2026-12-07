@@ -1,21 +1,37 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-  <img alt="Akın BİÇER, IT Coordinator and Software Developer. Building software. Securing systems. Engineering better solutions." src="./assets/hero-dark.svg" width="100%">
+  <img alt="Akın BİÇER, IT Coordinator, DevOps and Software Developer. Building software. Securing systems. Engineering better solutions. Ankara, Türkiye. In IT since 2018." src="./assets/hero-dark.svg" width="100%">
 </picture>
 
 ## About
 
-I'm **Akın BİÇER**, an IT Coordinator and Software Developer based in Türkiye. I work where code meets infrastructure: I build web, desktop and API software with **.NET**, **Python** and **TypeScript**, and I run the Linux and Windows servers, networks and identity services it depends on.
+I'm **Akın BİÇER**, an IT Coordinator and Software Developer based in Ankara, Türkiye, working in IT since 2018. I work where code meets infrastructure: I build web, desktop and API software with **.NET**, **Python** and **TypeScript**, and I run the Linux and Windows servers, networks and firewalls it depends on.
 
-My day-to-day spans directory services, PKI and network security, containerized services and repeatable server setup. I also explore computer vision with OpenCV and YOLO, with roots in face recognition and license plate detection work.
+At **SESASIS** I coordinate the IT team and the company-wide infrastructure, and bring DevOps practices to in-house software. At **Ajans graphia** I build web and desktop applications as a senior developer. Earlier, at **TURKSTAT** and **MAPEG**, I worked on PostgreSQL clusters, Asterisk/FreePBX telephony and image processing for face recognition, object detection and license plate reading.
+
+## Now
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/now-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/now-light.svg">
+  <img alt="Now: IT Coordinator at SESASIS, leading team, infrastructure, servers and firewalls. Senior Software Developer at Ajans graphia, building web and desktop apps. Vice President at Genç İş Adamları Platformu. Bringing DevOps to in-house software: CI/CD, containers, monitoring. Exploring Kubernetes and computer vision with YOLO." src="./assets/now-dark.svg" width="100%">
+</picture>
 
 ## Focus
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-light.svg">
-  <img alt="Four focus areas. 01 Software Engineering: web, desktop and API development with .NET, Python and TypeScript. 02 Cybersecurity: hardened systems, identity, PKI and secure-by-default delivery. 03 IT Infrastructure: Linux and Windows servers, networks and directory services. 04 DevOps and Automation: containerized stacks, CI/CD and reproducible server setup." src="./assets/focus-dark.svg" width="100%">
+  <img alt="Four focus areas. 01 Software Engineering: web, desktop and API software for Windows and Linux; .NET, Python, TypeScript, React. 02 Cybersecurity: firewalls, identity and PKI, security designed in from day one; FreeIPA, PKI, firewalls, pentesting. 03 IT Infrastructure: servers, networks, databases and the company-wide IT backbone; Linux, Windows, PostgreSQL, VoIP. 04 DevOps and Automation: containerized stacks, CI/CD and monitored delivery; Docker, Kubernetes, GitHub Actions, Zabbix." src="./assets/focus-dark.svg" width="100%">
+</picture>
+
+## Journey
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/journey-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/journey-light.svg">
+  <img alt="Career timeline. 2018 Student Intern, MİA Teknoloji. 2019 Technical Support Specialist, MAPEG. 2020 Informatics Personnel, TURKSTAT. 2022 Senior Software Developer, Ajans graphia, ongoing. 2023 Vice President, Genç İş Adamları Platformu, ongoing. 2024 IT Coordinator, SESASIS, ongoing." src="./assets/journey-dark.svg" width="100%">
 </picture>
 
 ## Tech stack
